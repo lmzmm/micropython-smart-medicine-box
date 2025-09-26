@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<project version="4">
-  <component name="com.obiscr.chatgpt.settings.EasyCodeState">
-    <option name="projectFiles" value="$PROJECT_DIR$/esp32/AHT10.py;E:/project/py/药盒/micropython-smart-medicine-box/esp32/boot.py;E:/project/py/药盒/micropython-smart-medicine-box/esp32/h711.py;E:/project/py/药盒/micropython-smart-medicine-box/esp32/INMP441.py;E:/project/py/药盒/micropython-smart-medicine-box/esp32/light.py;E:/project/py/药盒/micropython-smart-medicine-box/esp32/main.py;E:/project/py/药盒/micropython-smart-medicine-box/esp32/MAX98357.py;E:/project/py/药盒/micropython-smart-medicine-box/esp32/receive.py;E:/project/py/药盒/micropython-smart-medicine-box/esp32/ring.py;E:/project/py/药盒/micropython-smart-medicine-box/esp32/server.py;E:/project/py/药盒/micropython-smart-medicine-box/测试/Audio Conversion.py;E:/project/py/药盒/micropython-smart-medicine-box/测试/eattime.py;E:/project/py/药盒/micropython-smart-medicine-box/测试/main1.py;E:/project/py/药盒/micropython-smart-medicine-box/测试/main3.py;E:/project/py/药盒/micropython-smart-medicine-box/测试/udp通信.py;E:/project/py/药盒/micropython-smart-medicine-box/测试/动态药品.py;E:/project/py/药盒/micropython-smart-medicine-box/测试/查看内存.py;E:/project/py/药盒/micropython-smart-medicine-box/README.md" />
-  </component>
-</project>
