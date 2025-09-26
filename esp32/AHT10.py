@@ -47,6 +47,7 @@ class AHT10:
         utime.sleep_ms(20)  # 20ms delay to wake up
         self._i2c = I2C(scl=Pin(scl_pin), sda=Pin(sda_pin))
         self._address = address
+        # 预分配缓冲区，避免重复内存分配
         self._buf = bytearray(6)
         self.reset()
         if not self.initialize():
@@ -118,7 +119,17 @@ class AHT10:
         self._read_to_buffer()
 
     def get_data(self):
-        return self.temperature, self.relative_humidity
+        # 一次性获取温度和湿度，避免重复触发测量
+        self._perform_measurement()
+        self._temp = ((self._buf[3] & 0xF) << 16) | (self._buf[4] << 8) | self._buf[5]
+        self._temp = ((self._temp * 200.0) / 0x100000) - 50
+        
+        self._humidity = (
+            (self._buf[1] << 12) | (self._buf[2] << 4) | (self._buf[3] >> 4)
+        )
+        self._humidity = (self._humidity * 100) / 0x100000
+        
+        return self._temp, self._humidity
 
 
 class AHT20(AHT10):

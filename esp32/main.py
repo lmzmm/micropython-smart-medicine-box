@@ -25,6 +25,11 @@ def receive():
             ring.warning = 0
         elif res == '5':
             u.send(sensor.get_data())
+        elif res is not None:
+            # 未知命令，但有数据到达
+            pass
+        # 添加短暂延迟以减少CPU使用
+        sleep(0.05)
 
 
 def open_box():
@@ -38,7 +43,7 @@ def open_box():
 
 
 def mic():
-    gc.collect()
+    # 不再频繁调用gc.collect()
     microphone.stream_audio(u)
 
 
@@ -81,7 +86,12 @@ if __name__ == "__main__":
     _thread.start_new_thread(mic, ())   # 麦克风接收线程
     _thread.start_new_thread(speaker_play, ())  # 扬声器控制线程
 
-
-
-
-
+    # 主线程定期执行垃圾回收
+    counter = 0
+    while True:
+        sleep(1)
+        counter += 1
+        # 每30秒执行一次垃圾回收
+        if counter >= 30:
+            gc.collect()
+            counter = 0

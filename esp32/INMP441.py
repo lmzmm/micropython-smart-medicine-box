@@ -13,20 +13,20 @@ class AudioStreamer:
                        bits=16,
                        mode=I2S.RX,
                        rate=8000,
-                       ibuf=1024,
+                       ibuf=2048,  # 增加缓冲区大小
                        format=I2S.MONO)
         self.run = True
+        # 预分配缓冲区
+        self.buffer = bytearray(1024)
 
     def stream_audio(self, sock):
-        by = bytearray(1024)
         while self.run:
-            num_bytes = self.i2s.readinto(by)
+            num_bytes = self.i2s.readinto(self.buffer)
             if num_bytes > 0:  # 只发送有效数据
-                sock.send_voice(by[:num_bytes])
-            sleep(0.05)
+                # 使用预分配的缓冲区，避免重复创建对象
+                sock.send_voice(self.buffer[:num_bytes])
+            else:
+                sleep(0.01)  # 如果没有数据，短暂休眠
 
     def close(self):
         self.i2s.deinit()
-
-
-
